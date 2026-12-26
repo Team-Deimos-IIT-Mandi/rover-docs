@@ -2446,17 +2446,21 @@ it in the simulator, and check the line numbers that lesson 10 mentions.</p>
 <code>data-steps</code>: change it together with the check list. Run every command of a lesson
 before you change it, from a fresh clone if it is about installing.</p>
 <h2 id="publishing">Publishing<a class="headerlink" href="#publishing" title="Permanent link">&para;</a></h2>
-<p><code>.github/workflows/docs.yaml</code> builds the site with <code>--strict</code> on every pull
-request that touches documentation, and builds and deploys it to GitHub Pages
-on every push to <code>main</code>. One-time setup in the GitHub repository:
-<strong>Settings → Pages → Build and deployment → Source: GitHub Actions</strong>.
-Only an administrator of the repository can do that. For a private repository GitHub also
-wants a paid plan (Pro, Team or Enterprise), and <strong>the website is public</strong> all the same:
-everybody with the address can read it.</p>
-<p>To publish another branch than <code>main</code>, allow it once under
-<strong>Settings → Environments → github-pages → Deployment branches</strong>, then start the workflow:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>gh<span class="w"> </span>workflow<span class="w"> </span>run<span class="w"> </span>docs.yaml<span class="w"> </span>--ref<span class="w"> </span>IRC
+<p>The website is <strong><a href="https://team-deimos-iit-mandi.github.io/rover-docs/">https://team-deimos-iit-mandi.github.io/rover-docs/</a></strong>. Everybody can read it.
+The software repository is private and has no GitHub Pages, so the finished pages are in a public
+repository of their own, <a href="https://github.com/Team-Deimos-IIT-Mandi/rover-docs"><code>rover-docs</code></a>.
+It does <strong>not</strong> update by itself. After a change to the docs, from the root of this repository:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Team-Deimos-IIT-Mandi/rover-docs.git<span class="w"> </span>~/rover-docs<span class="w">     </span><span class="c1"># only once</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">DOCS_SITE_URL</span><span class="o">=</span>https://team-deimos-iit-mandi.github.io/rover-docs/<span class="w"> </span>zensical<span class="w"> </span>build<span class="w"> </span>--strict
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>rsync<span class="w"> </span>-a<span class="w"> </span>--delete<span class="w"> </span>--exclude<span class="w"> </span>.git<span class="w"> </span>--exclude<span class="w"> </span>.nojekyll<span class="w"> </span>--exclude<span class="w"> </span>README.md<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span>--exclude<span class="w"> </span>__pycache__<span class="w"> </span>site/<span class="w"> </span>~/rover-docs/
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nb">cd</span><span class="w"> </span>~/rover-docs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>add<span class="w"> </span>-A<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Update the website"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>push
 </span></code></pre></div>
+<p>A minute later the change is online. The pages are public, so keep passwords, phone numbers and
+private addresses out of them.</p>
+<p><code>.github/workflows/docs.yaml</code> builds the site with <code>--strict</code> on every pull request that touches
+documentation. It could also publish it from here, if an administrator switches on <strong>Settings →
+Pages → Source: GitHub Actions</strong>. For a private repository that needs a paid GitHub plan.</p>
 
 
 
