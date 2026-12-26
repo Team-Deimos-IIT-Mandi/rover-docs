@@ -435,3 +435,16 @@
 .md-typeset .tut-card small {
   color: var(--md-default-fg-color--light);
 }
+
+/* ---- overview: the video at the top */
+.tut-video {
+  margin: 0.8rem 0 0.4rem;
+}
+.tut-video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 0.2rem;
+  background: #000;
+}
