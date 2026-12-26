@@ -1,0 +1,437 @@
+/* The interactive parts of the tutorial; scripts in assets/javascripts/tutorial.js. */
+
+.tut-course,
+.tut-check,
+.tut-quiz,
+.tut-screen,
+.tut-yard,
+.tut-lab {
+  --tut-line: var(--md-default-fg-color--lightest);
+  --tut-good: #1e7a38;
+  --tut-bad: #b3261e;
+  margin: 1.4rem 0;
+}
+[data-md-color-scheme="slate"] .tut-course,
+[data-md-color-scheme="slate"] .tut-check,
+[data-md-color-scheme="slate"] .tut-quiz,
+[data-md-color-scheme="slate"] .tut-screen,
+[data-md-color-scheme="slate"] .tut-yard {
+  --tut-good: #7bc88f;
+  --tut-bad: #f2a59f;
+}
+.md-typeset .tut-course button,
+.md-typeset .tut-quiz button,
+.md-typeset .tut-screen button,
+.md-typeset .tut-yard button,
+.md-typeset .tut-lab button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.md-typeset [class^="tut-"] button:focus-visible,
+.md-typeset .tut-yard__canvas:focus-visible {
+  outline: 3px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
+
+/* ---- overview: progress and lesson cards */
+.tut-course__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.md-typeset .tut-course__text {
+  margin: 0;
+  font-weight: 700;
+}
+.tut-course__bar {
+  flex: 1 1 8rem;
+  height: 0.4rem;
+  accent-color: var(--md-accent-fg-color);
+}
+.md-typeset .tut-course__reset {
+  color: var(--md-default-fg-color--light);
+  text-decoration: underline;
+}
+.md-typeset .tut-course ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset .tut-course ol li {
+  margin: 0;
+}
+.md-typeset a.tut-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--tut-line);
+  border-radius: 0.3rem;
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+}
+.md-typeset a.tut-card br {
+  display: none;
+}
+.md-typeset a.tut-card strong {
+  margin-bottom: 0.2rem;
+}
+.md-typeset a.tut-card:hover,
+.md-typeset a.tut-card:focus-visible {
+  border-color: var(--md-accent-fg-color);
+}
+.tut-card__state {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-size: 0.64rem;
+  color: var(--md-default-fg-color--light);
+}
+.tut-card--done .tut-card__state {
+  color: var(--tut-good);
+  font-weight: 700;
+}
+
+/* ---- check list at the end of a lesson */
+.tut-check {
+  padding: 0.2rem 1rem 0.6rem;
+  border: 1px solid var(--tut-line);
+  border-radius: 0.3rem;
+}
+.md-typeset .tut-check .task-list-item {
+  cursor: pointer;
+}
+.md-typeset .tut-check .task-list-control {
+  cursor: pointer;
+}
+.md-typeset .tut-check__note {
+  margin: 0.6rem 0 0;
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .tut-check--done .tut-check__note {
+  color: var(--tut-good);
+  font-weight: 700;
+}
+.md-typeset .tut-check input:focus-visible + .task-list-indicator {
+  outline: 3px solid var(--md-accent-fg-color);
+}
+
+/* ---- questions */
+.tut-quiz {
+  padding: 0.2rem 1rem 0.8rem;
+  border: 1px solid var(--tut-line);
+  border-radius: 0.3rem;
+}
+.md-typeset .tut-quiz--live > ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset .tut-quiz--live > ol > li {
+  margin: 0 0 0.35rem;
+}
+.md-typeset .tut-quiz__option {
+  width: 100%;
+  padding: 0.45rem 0.7rem;
+  text-align: left;
+  border: 1px solid var(--tut-line);
+  border-radius: 0.2rem;
+}
+.md-typeset .tut-quiz__option:hover:not(:disabled) {
+  border-color: var(--md-accent-fg-color);
+}
+.md-typeset .tut-quiz__option:disabled {
+  cursor: default;
+}
+.md-typeset .tut-quiz__option.is-right {
+  border-color: var(--tut-good);
+  box-shadow: inset 0 0 0 1px var(--tut-good);
+}
+.md-typeset .tut-quiz__option.is-wrong {
+  border-color: var(--tut-bad);
+  box-shadow: inset 0 0 0 1px var(--tut-bad);
+}
+.tut-quiz__verdict {
+  color: var(--tut-good);
+}
+.tut-quiz__why--wrong .tut-quiz__verdict {
+  color: var(--tut-bad);
+}
+/* A wrong answer does not give the right one away. */
+.md-typeset .tut-quiz__why--wrong > :not(.tut-quiz__verdict) {
+  display: none;
+}
+
+/* ---- picture with parts to click */
+.tut-screen__stage {
+  position: relative;
+  line-height: 0;
+}
+.md-typeset .tut-screen__spot {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 0;
+  border: 2px solid rgba(26, 115, 232, 0.75);
+  border-radius: 0.15rem;
+  line-height: 1;
+}
+.md-typeset .tut-screen__spot span {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 0.15rem;
+  background: #1a73e8;
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.md-typeset .tut-screen__spot.is-right-half span {
+  right: 100%;
+  left: auto;
+}
+.md-typeset .tut-screen__spot.is-large span {
+  top: 0;
+  right: 0;
+  left: auto;
+  transform: none;
+}
+@media (max-width: 45em) {
+  .md-typeset .tut-screen__spot {
+    border-width: 1px;
+  }
+  .md-typeset .tut-screen__spot span {
+    width: 0.65rem;
+    height: 0.65rem;
+    font-size: 0.45rem;
+  }
+}
+.md-typeset .tut-screen__spot:hover,
+.md-typeset .tut-screen__spot.is-on {
+  border-color: var(--rover-rust);
+  background: rgba(181, 83, 47, 0.14);
+}
+.md-typeset .tut-screen__spot.is-on span {
+  background: var(--rover-rust);
+}
+.tut-screen__card {
+  display: flex;
+  gap: 0.7rem;
+  min-height: 4.2rem;
+  margin-top: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--tut-line);
+  border-radius: 0.3rem;
+}
+.tut-screen__number {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--rover-rust);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.4rem;
+  text-align: center;
+}
+/* The list is still there for screen readers and for printing. */
+@media screen {
+  .tut-screen--live > ol {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* ---- practice yard */
+.tut-yard {
+  --yard-ground: #c98b62;
+  --yard-line: rgba(70, 30, 10, 0.18);
+  --yard-rock: #6d5a50;
+  --yard-next: #ffd54a;
+  --yard-done: #4c9a63;
+}
+[data-md-color-scheme="slate"] .tut-yard {
+  --yard-ground: #7d4a30;
+  --yard-line: rgba(255, 220, 200, 0.14);
+  --yard-rock: #3b2f2a;
+}
+.tut-yard__canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 12 / 7;
+  border-radius: 0.3rem;
+}
+.md-typeset .tut-yard__numbers {
+  margin: 0.4rem 0;
+  font-family: var(--md-code-font-family);
+  font-size: 0.65rem;
+  font-variant-numeric: tabular-nums;
+}
+.tut-yard__numbers span {
+  display: inline-block;
+  min-width: 10.5rem;
+}
+.tut-yard__pad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+  touch-action: none;
+  user-select: none;
+}
+.md-typeset .tut-yard__key,
+.md-typeset .tut-yard__stop {
+  min-height: 2.2rem;
+  padding: 0.3rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.2rem;
+}
+.md-typeset .tut-yard__key:active {
+  background: var(--md-default-fg-color--lightest);
+}
+.md-typeset .tut-yard .tut-yard__stop {
+  border-color: #c5221f;
+  background: #c5221f;
+  color: #fff;
+  font-weight: 700;
+}
+.md-typeset .tut-yard__status {
+  margin: 0.7rem 0 0.3rem;
+  font-weight: 700;
+}
+.md-typeset .tut-yard__status.is-stopped {
+  color: var(--tut-bad);
+}
+.md-typeset .tut-yard__tasks .is-done {
+  color: var(--tut-good);
+  text-decoration: line-through;
+}
+.md-typeset .tut-yard__tasks .is-next {
+  font-weight: 700;
+}
+
+/* ---- experiments (tutorial-labs.js). Okabe-Ito colours, readable without colour vision */
+.tut-lab {
+  --lab-ground: #f6f1ec;
+  --lab-ink: #3a2f28;
+  --lab-truth: #cdbfb4;
+  --lab-gps: #7a6a5e;
+  --lab-wheels: #0072b2;
+  --lab-mixed: #00805c;
+  --lab-rock: #4a3d35;
+  --lab-touch: #e0a08a;
+  --lab-cost: #d9a441;
+}
+[data-md-color-scheme="slate"] .tut-lab {
+  --lab-ground: #26211e;
+  --lab-ink: #eadfd6;
+  --lab-truth: #5d5049;
+  --lab-gps: #a99a8e;
+  --lab-wheels: #56b4e9;
+  --lab-mixed: #35c596;
+  --lab-rock: #cbbcb0;
+  --lab-touch: #8a4b38;
+  --lab-cost: #a97b22;
+}
+.tut-lab__canvas {
+  display: block;
+  width: 100%;
+  border-radius: 0.3rem;
+  background: var(--lab-ground);
+}
+.tut-lab__canvas.is-clickable {
+  cursor: crosshair;
+}
+.md-typeset .tut-lab__key {
+  margin: 0.5rem 0;
+  font-size: 0.65rem;
+}
+.tut-lab__entry {
+  display: inline-block;
+  margin-right: 0.8rem;
+}
+.tut-lab__swatch {
+  display: inline-block;
+  margin-right: 0.3rem;
+  width: 0.9rem;
+  height: 0.3rem;
+  vertical-align: middle;
+  background: var(--lab-truth);
+}
+.tut-lab__swatch.is-wheels {
+  height: 0;
+  border-top: 2px dashed var(--lab-wheels);
+  background: none;
+}
+.tut-lab__swatch.is-mixed { background: var(--lab-mixed); }
+.tut-lab__swatch.is-gps,
+.tut-lab__swatch.is-rock {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--lab-gps);
+}
+.tut-lab__swatch.is-rock { background: var(--lab-rock); }
+.tut-lab__swatch.is-touch { height: 0.5rem; background: var(--lab-touch); }
+.tut-lab__swatch.is-cost { height: 0.5rem; background: var(--lab-cost); }
+.md-typeset .tut-lab__result {
+  margin: 0.5rem 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.tut-lab__slider {
+  display: grid;
+  grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr) 3.4rem;
+  gap: 0.7rem;
+  align-items: center;
+  min-height: 1.7rem;
+}
+.tut-lab__slider input {
+  width: 100%;
+  accent-color: var(--md-accent-fg-color);
+}
+.tut-lab__slider output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 45em) {
+  .tut-lab__slider {
+    grid-template-columns: minmax(0, 1fr) 3.4rem;
+    gap: 0 0.7rem;
+    margin-bottom: 0.5rem;
+  }
+  .tut-lab__slider span {
+    grid-column: 1 / -1;
+  }
+}
+.tut-lab__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.md-typeset .tut-lab__buttons button {
+  min-height: 2rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.2rem;
+}
+
+/* ---- overview: the heading of a part */
+.md-typeset .tut-card small {
+  color: var(--md-default-fg-color--light);
+}

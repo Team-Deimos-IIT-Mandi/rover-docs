@@ -1,0 +1,100 @@
+/* Mars Rover docs: small additions on top of the Material theme. */
+
+:root {
+  --rover-rust: #b5532f;
+  --rover-rust-light: #d9774f;
+}
+
+/* Rust accent for links and the active navigation entry, in both schemes. */
+[data-md-color-scheme="default"] {
+  --md-accent-fg-color: var(--rover-rust);
+}
+[data-md-color-scheme="slate"] {
+  --md-accent-fg-color: var(--rover-rust-light);
+}
+
+/* Home page hero. */
+.rover-hero {
+  padding: 2.2rem 1.6rem 1.6rem;
+  margin: 0 0 1.6rem;
+  border-radius: 0.4rem;
+  color: #fff;
+  background:
+    linear-gradient(120deg, rgba(27, 38, 59, 0.92), rgba(120, 52, 28, 0.88)),
+    url("../images/sproscape-map.png") center / cover no-repeat;
+}
+.rover-hero h1 {
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+.rover-hero p {
+  max-width: 46rem;
+  font-size: 0.85rem;
+}
+.rover-hero .md-button {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.7);
+  margin: 0.3rem 0.4rem 0 0;
+}
+.rover-hero .md-button--primary {
+  background-color: var(--rover-rust);
+  border-color: var(--rover-rust);
+}
+.rover-hero .md-button:hover {
+  background-color: #fff;
+  border-color: #fff;
+  color: #1b263b;
+}
+
+/* Images: rounded corners and full width inside content and cards. */
+.md-typeset img {
+  border-radius: 0.2rem;
+}
+.md-typeset .grid img {
+  width: 100%;
+}
+/* Side-by-side images on the home page: same height, cropped to fill. */
+.md-typeset .grid > p > img,
+.md-typeset .grid > img {
+  height: 18rem;
+  object-fit: cover;
+}
+
+/* Photos with captions: side by side where there is room. */
+.md-typeset .rover-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.8rem;
+  margin: 1.2em 0;
+}
+.md-typeset .rover-shots > p {
+  margin: 0;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.7rem;
+}
+.md-typeset .rover-shots img {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.3rem;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+@media (min-width: 45em) {
+  /* Exactly three: one row, not two and one. */
+  .md-typeset .rover-shots:has(> p:nth-child(3):last-child) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Mermaid diagrams: centre them and allow horizontal scrolling on phones. */
+.md-typeset .mermaid {
+  text-align: center;
+  overflow-x: auto;
+}
+
+/* Wide reference tables scroll instead of squeezing on small screens. */
+.md-typeset__table {
+  overflow-x: auto;
+}

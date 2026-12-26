@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tutorial, lesson 1: keep all ROS traffic of the simulator inside this computer.
+     Large camera pictures get through, and nobody else's rover on the same network
+     mixes in. Other computers, and the real rover, are invisible with it: remove
+     CYCLONEDDS_URI from ~/.bashrc before you connect to the rover. -->
+<CycloneDDS>
+  <Domain Id="any">
+    <General>
+      <Interfaces><NetworkInterface name="lo"/></Interfaces>
+      <AllowMulticast>false</AllowMulticast>
+    </General>
+    <Discovery>
+      <Peers><Peer address="localhost"/></Peers>
+      <ParticipantIndex>auto</ParticipantIndex>
+      <MaxAutoParticipantIndex>100</MaxAutoParticipantIndex>
+    </Discovery>
+  </Domain>
+</CycloneDDS>

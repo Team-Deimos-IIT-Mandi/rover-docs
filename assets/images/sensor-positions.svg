@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1370 580" role="img" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Where the sensors sit on the simulated rover</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker><marker id="b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#257de0"/></marker><marker id="k" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#191919"/></marker></defs>
+<rect width="1370" height="580" rx="10" fill="#ffffff"/>
+<rect x="196.0" y="205.2" width="202.8" height="301.6" rx="8" fill="#e6e4e0" stroke="#666666"/>
+<g transform="translate(171.0 199.5) rotate(-0.0)"><rect x="-61.4" y="-67.6" width="52.0" height="135.2" rx="4" fill="#b4432e"/><circle r="3" fill="#191919"/></g>
+<g transform="translate(422.7 199.5) rotate(-0.0)"><rect x="9.4" y="-67.6" width="52.0" height="135.2" rx="4" fill="#b4432e"/><circle r="3" fill="#191919"/></g>
+<g transform="translate(171.0 511.5) rotate(-0.0)"><rect x="-61.4" y="-67.6" width="52.0" height="135.2" rx="4" fill="#b4432e"/><circle r="3" fill="#191919"/></g>
+<g transform="translate(422.7 511.5) rotate(-0.0)"><rect x="9.4" y="-67.6" width="52.0" height="135.2" rx="4" fill="#b4432e"/><circle r="3" fill="#191919"/></g>
+<text x="300" y="42" text-anchor="middle" font-size="20" font-weight="700" fill="#191919">From above, front at the top</text>
+<line x1="300.0" y1="226.0" x2="300" y2="87" stroke="#191919"/><circle cx="300.0" cy="226.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/><text x="300" y="80" text-anchor="middle" font-size="16" fill="#191919">Front RGB-D camera</text>
+<line x1="196.0" y1="236.4" x2="178" y2="119" stroke="#191919"/><circle cx="196.0" cy="236.4" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/><text x="178" y="112" text-anchor="middle" font-size="16" fill="#191919">Left camera</text>
+<line x1="404.0" y1="236.4" x2="420" y2="119" stroke="#191919"/><circle cx="404.0" cy="236.4" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/><text x="420" y="112" text-anchor="middle" font-size="16" fill="#191919">Right camera</text>
+<circle cx="192.9" cy="379.4" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/><text x="206.9" y="385.4" font-size="16" fill="#191919">GPS</text>
+<circle cx="296.4" cy="343.5" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/><text x="310.4" y="349.5" font-size="16" fill="#191919">IMU</text>
+<text x="940" y="42" text-anchor="middle" font-size="20" font-weight="700" fill="#191919">From the left, front at the right</text>
+<line x1="640" y1="535" x2="1270" y2="535" stroke="#666666"/>
+<rect x="763.2" y="280.0" width="301.6" height="109.2" rx="10" fill="#e6e4e0" stroke="#666666"/>
+<line x1="1070.5" y1="467.2" x2="1070.5" y2="373.6" stroke="#666666" stroke-width="8"/><circle cx="1070.5" cy="467.2" r="67.6" fill="#b4432e"/><circle cx="1070.5" cy="467.2" r="6" fill="#ffffff"/>
+<line x1="758.5" y1="467.2" x2="758.5" y2="373.6" stroke="#666666" stroke-width="8"/><circle cx="758.5" cy="467.2" r="67.6" fill="#b4432e"/><circle cx="758.5" cy="467.2" r="6" fill="#ffffff"/>
+<line x1="890.6" y1="217.1" x2="890.6" y2="280.0" stroke="#666666" stroke-width="4"/>
+<line x1="1044.0" y1="279.5" x2="1079.0" y2="210" stroke="#191919"/><circle cx="1044.0" cy="279.5" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/><text x="1085" y="215" font-size="16" fill="#191919">Front RGB-D camera, 0.50 m</text>
+<line x1="890.6" y1="217.1" x2="854.2" y2="165" stroke="#191919"/><circle cx="890.6" cy="217.1" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/><text x="760" y="170" font-size="16" fill="#191919">GPS, 0.62 m</text>
+<line x1="926.5" y1="303.9" x2="734.2" y2="255" stroke="#191919"/><circle cx="926.5" cy="303.9" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/><text x="640" y="260" font-size="16" fill="#191919">IMU, 0.45 m</text>
+<line x1="1044.0" y1="378.3" x2="1119.0" y2="315" stroke="#191919"/><circle cx="1044.0" cy="378.3" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/><text x="1125" y="320" font-size="16" fill="#191919">Science camera, 0.31 m</text>
+<line x1="1054.4" y1="399.1" x2="1119.0" y2="365" stroke="#191919"/><circle cx="1054.4" cy="399.1" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/><text x="1125" y="370" font-size="16" fill="#191919">Flow camera and height</text>
+<text x="1125" y="390" font-size="16" fill="#191919">sensor (looking down), 0.27 m</text>
+</svg>

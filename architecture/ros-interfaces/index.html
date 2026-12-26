@@ -1,0 +1,3504 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="ROS 2 software for Team Deimos's competition Mars rover: state estimation, terrain-aware navigation, perception, missions and simulation.">
+      
+      
+        <meta name="author" content="Team Deimos, IIT Mandi">
+      
+      
+        <link rel="canonical" href="https://team-deimos-iit-mandi.github.io/rover-docs/architecture/ros-interfaces/">
+      
+      
+        <link rel="prev" href="../launch-and-bringup/">
+      
+      
+        <link rel="next" href="../../simulation/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.svg">
+      <meta name="generator" content="zensical-0.0.67">
+    
+    
+      
+        <title>ROS interfaces - Mars Rover Software</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.4ae390e2.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.96d1a7e4.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/tutorial.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-label="Navigation"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ros-interfaces" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Mars Rover Software" class="md-header__button md-logo" aria-label="Mars Rover Software" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.41 4 16 6.41v.18L18.41 9H22v2h-4.41L16 9.41V12h-1a2 2 0 0 1-2-2V7.5H9.86c-.09.37-.24.72-.44 1.05L15.18 19H20a2 2 0 0 1 2 2v1H2v-1a2 2 0 0 1 2-2h6.61l-4.69-8.5a4.006 4.006 0 0 1-3.81-3A4 4 0 0 1 5 2.63c2.13-.55 4.31.73 4.86 2.87H13V3a2 2 0 0 1 2-2h1v2.59L17.59 2H22v2zM6 4.5a2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0-2-2"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mars Rover Software
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ROS interfaces
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="deep-orange"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/niweshsah/Complete-Mars-Rover-Repo" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Complete-Mars-Rover-Repo
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../getting-started/" class="md-tabs__link">
+          
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../tutorial/" class="md-tabs__link">
+          
+  
+  Tutorial
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../overview/" class="md-tabs__link">
+          
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../simulation/" class="md-tabs__link">
+        
+  
+  Simulation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../hardware/base-and-drive/" class="md-tabs__link">
+          
+  
+  Hardware
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../navigation/" class="md-tabs__link">
+          
+  
+  Navigation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../perception/" class="md-tabs__link">
+        
+  
+  Perception
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../autonomy/missions/" class="md-tabs__link">
+          
+  
+  Autonomy
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../results/" class="md-tabs__link">
+          
+  
+  Results
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Mars Rover Software" class="md-nav__button md-logo" aria-label="Mars Rover Software" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.41 4 16 6.41v.18L18.41 9H22v2h-4.41L16 9.41V12h-1a2 2 0 0 1-2-2V7.5H9.86c-.09.37-.24.72-.44 1.05L15.18 19H20a2 2 0 0 1 2 2v1H2v-1a2 2 0 0 1 2-2h6.61l-4.69-8.5a4.006 4.006 0 0 1-3.81-3A4 4 0 0 1 5 2.63c2.13-.55 4.31.73 4.86 2.87H13V3a2 2 0 0 1 2-2h1v2.59L17.59 2H22v2zM6 4.5a2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0-2-2"/></svg>
+
+    </a>
+    Mars Rover Software
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/niweshsah/Complete-Mars-Rover-Repo" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Complete-Mars-Rover-Repo
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../getting-started/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting Started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Build and launch
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docker setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contributing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/repository-guidelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Repository guidelines
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Writing documentation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tutorial
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Tutorial
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/01-first-launch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. First launch
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/02-drive-by-hand/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Drive by hand
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/03-operator-screen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. The operator screen
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/04-look-inside/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Look inside
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/05-drive-itself/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  5. Let it drive itself
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/06-when-things-go-wrong/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  6. When things go wrong
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/07-the-arm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  7. The arm
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/08-practice-mission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  8. A practice mission
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/09-real-rover/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  9. Towards the real rover
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/10-first-program/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  10. Your first program
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/11-record-and-measure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  11. Record and measure
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/12-where-am-i/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  12. Where am I?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/13-tune-navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  13. Tune the navigation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/14-find-things/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  14. Find things with the camera
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-build-a-world/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  15. Build your own world
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/16-your-own-mission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  16. Your own mission
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/cheat-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cheat sheet
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architecture
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Architecture
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  System overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../launch-and-bringup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Launch and bring-up
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ROS interfaces
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ROS interfaces
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#topics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Topics
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Topics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#robot-model-and-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Robot model and time
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commands-and-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Commands and safety
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#raw-sensors" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Raw sensors
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cameras" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cameras
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#odometry-and-localization" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Odometry and localization
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mapping-and-navigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mapping and navigation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#perception-and-missions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Perception and missions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#services" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Services
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#custom-interfaces-rover_interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Custom interfaces (<code>rover_interfaces</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tf-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TF tree
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naming-conventions-for-new-interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Naming conventions for new interfaces
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Simulation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Hardware
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Hardware
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/base-and-drive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Base and drive
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/operator-screen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operator screen
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../navigation/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Navigation
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Navigation
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../navigation/localization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sensors and localization
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../perception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Perception
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Autonomy
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Autonomy
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../autonomy/missions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Missions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../results/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Results
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Results
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../results/known-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Known gaps
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#topics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Topics
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Topics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#robot-model-and-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Robot model and time
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commands-and-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Commands and safety
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#raw-sensors" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Raw sensors
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cameras" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cameras
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#odometry-and-localization" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Odometry and localization
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mapping-and-navigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mapping and navigation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#perception-and-missions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Perception and missions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#services" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Services
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#custom-interfaces-rover_interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Custom interfaces (<code>rover_interfaces</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tf-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TF tree
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naming-conventions-for-new-interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Naming conventions for new interfaces
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../overview/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Architecture
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+    <a href="https://github.com/niweshsah/Complete-Mars-Rover-Repo/edit/main/docs/architecture/ros-interfaces.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="ros-interfaces">ROS interfaces<a class="headerlink" href="#ros-interfaces" title="Permanent link">&para;</a></h1>
+<p>The reference for everything on the ROS graph: topics, services, actions,
+custom message definitions and TF frames. If you add, rename or remove any of
+these, update this file in the same pull request.</p>
+<p>Column <strong>Env</strong> says where the publisher runs: <strong>S</strong> = simulation, <strong>H</strong> =
+real hardware, <strong>S+H</strong> = both.</p>
+<h2 id="topics">Topics<a class="headerlink" href="#topics" title="Permanent link">&para;</a></h2>
+<h3 id="robot-model-and-time">Robot model and time<a class="headerlink" href="#robot-model-and-time" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Type</th>
+<th>Publisher(s)</th>
+<th>Subscriber(s)</th>
+<th>Env</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/clock</code></td>
+<td><code>rosgraph_msgs/Clock</code></td>
+<td>Gazebo via <code>ros_gz_bridge</code></td>
+<td>every node with <code>use_sim_time</code></td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>/robot_description</code></td>
+<td><code>std_msgs/String</code> (latched)</td>
+<td><code>robot_description_publisher.py</code>, <code>robot_state_publisher</code></td>
+<td><code>ros_gz_sim create</code>, <code>rviz_description_relay.py</code></td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/robot_description_rviz</code></td>
+<td><code>std_msgs/String</code> (latched)</td>
+<td><code>rviz_description_relay.py</code></td>
+<td>RViz (tool-mapping config)</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>/joint_states_raw</code></td>
+<td><code>sensor_msgs/JointState</code></td>
+<td>Gazebo via bridge</td>
+<td><code>joint_state_restamper.py</code></td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>/joint_states</code></td>
+<td><code>sensor_msgs/JointState</code></td>
+<td><code>joint_state_restamper.py</code> (S), <code>joint_state_broadcaster</code> (H)</td>
+<td><code>robot_state_publisher</code>, <code>swerve_drive_controller.py</code></td>
+<td>S+H</td>
+</tr>
+</tbody>
+</table>
+<h3 id="commands-and-safety">Commands and safety<a class="headerlink" href="#commands-and-safety" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Type</th>
+<th>Publisher(s)</th>
+<th>Subscriber(s)</th>
+<th>Env</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/cmd_vel</code></td>
+<td><code>geometry_msgs/Twist</code></td>
+<td>Nav2 (velocity smoother), mission nodes, <code>coverage_explorer.py</code>; the teleop programs only when no safety gate runs</td>
+<td><code>cmd_vel_relay.py</code>; <code>swerve_drive_controller.py</code> when <code>sim.launch.py</code> runs alone</td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/cmd_vel_safe</code></td>
+<td><code>geometry_msgs/Twist</code></td>
+<td><code>cmd_vel_relay.py</code></td>
+<td><code>swerve_drive_controller.py</code> (S), <code>SwerveDriveController</code> (H)</td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/cmd_vel_recovery</code></td>
+<td><code>geometry_msgs/Twist</code></td>
+<td><code>stuck_recovery_node.py</code></td>
+<td><code>cmd_vel_relay.py</code> (preferred over <code>/cmd_vel</code>)</td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/rover/gate</code></td>
+<td><code>std_msgs/String</code> (latched)</td>
+<td><code>cmd_vel_relay.py</code></td>
+<td><code>stuck_recovery_node.py</code>, operator panel. <code>OK</code> or why the rover is held</td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/rover/stuck</code></td>
+<td><code>rover_interfaces/StuckStatus</code> (latched)</td>
+<td><code>stuck_recovery_node.py</code></td>
+<td>operator panel</td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/rover/traps</code>, <code>/rover/traps_markers</code></td>
+<td><code>nav_msgs/OccupancyGrid</code>, <code>visualization_msgs/MarkerArray</code> (latched, <code>map</code>)</td>
+<td><code>stuck_recovery_node.py</code></td>
+<td>Nav2 <code>trap_layer</code>, RViz</td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/rover/health</code></td>
+<td><code>diagnostic_msgs/DiagnosticArray</code></td>
+<td><code>health_monitor_node.py</code></td>
+<td>health and operator panels</td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/operator/cmd_vel</code></td>
+<td><code>geometry_msgs/TwistStamped</code>, stamp = newest <code>/rover/ping</code></td>
+<td>operator panel, <code>teleop.py</code>, <code>joy_teleop.py</code></td>
+<td><code>cmd_vel_relay.py</code>, drops old ones</td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/operator/stop</code></td>
+<td><code>std_msgs/Empty</code></td>
+<td>operator panel, repeated until <code>/rover/gate</code> confirms</td>
+<td><code>cmd_vel_relay.py</code>, <code>manipulator_node.py</code></td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/arm/jog</code></td>
+<td><code>geometry_msgs/TwistStamped</code>, <code>frame_id</code> <code>rover</code> or <code>hand</code>, stamp = newest <code>/rover/ping</code></td>
+<td>operator screen, tab <em>Arm</em></td>
+<td><code>manipulator_node.py</code>, drops old ones</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>/arm/status</code></td>
+<td><code>std_msgs/String</code> (JSON), latched</td>
+<td><code>manipulator_node.py</code></td>
+<td>operator screen, <code>link_monitor_node.py</code></td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>/rover/ping</code></td>
+<td><code>builtin_interfaces/Time</code>, the rover's steady clock, 10 Hz</td>
+<td><code>cmd_vel_relay.py</code></td>
+<td>operator panel, <code>command_sender.py</code></td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/operator/heartbeat</code></td>
+<td><code>std_msgs/Bool</code></td>
+<td><code>heartbeat_node.py</code> on the base station, 2 Hz. False = closed on purpose</td>
+<td><code>link_monitor_node.py</code></td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/rover/link</code></td>
+<td><code>rover_interfaces/LinkStatus</code> (latched)</td>
+<td><code>link_monitor_node.py</code></td>
+<td>operator panel</td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/operator/map</code></td>
+<td><code>nav_msgs/OccupancyGrid</code> (latched, <code>map</code>)</td>
+<td><code>map_node.py</code>, a small copy of <code>/global_costmap/costmap</code></td>
+<td>RViz</td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/operator/&lt;camera&gt;/compressed</code></td>
+<td><code>sensor_msgs/CompressedImage</code></td>
+<td><code>video_node.py</code></td>
+<td>RViz</td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/rover/battery</code></td>
+<td><code>sensor_msgs/BatteryState</code></td>
+<td><code>rover_hardware</code></td>
+<td><code>health_monitor_node.py</code>, operator panel</td>
+<td>H</td>
+</tr>
+<tr>
+<td><code>/diagnostics</code></td>
+<td><code>diagnostic_msgs/DiagnosticArray</code></td>
+<td><code>rover_hardware</code>, <code>video_node.py</code>, <code>link_monitor_node.py</code>, <code>cmd_vel_relay.py</code></td>
+<td><code>health_monitor_node.py</code></td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/model/Rover/joint/&lt;X&gt;_steer_joint/cmd_pos</code></td>
+<td><code>std_msgs/Float64</code> (rad)</td>
+<td><code>swerve_drive_controller.py</code></td>
+<td>Gazebo joint position controller</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>/model/Rover/joint/&lt;X&gt;_joint/cmd_vel</code></td>
+<td><code>std_msgs/Float64</code> (rad/s)</td>
+<td><code>swerve_drive_controller.py</code></td>
+<td>Gazebo joint velocity controller</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>/rscp/armed</code></td>
+<td><code>std_msgs/Bool</code></td>
+<td>(no publisher yet)</td>
+<td><code>cmd_vel_relay.py</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>/geofence/violation</code></td>
+<td><code>std_msgs/Bool</code></td>
+<td>(no publisher yet)</td>
+<td><code>cmd_vel_relay.py</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>/coordinator/active_subsystem</code></td>
+<td><code>rover_interfaces/MotionToken</code> (latched)</td>
+<td>(no publisher yet)</td>
+<td><code>cmd_vel_relay.py</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>/rover/state</code></td>
+<td><code>std_msgs/String</code> (latched)</td>
+<td>(no publisher yet)</td>
+<td><code>rover_hardware</code> (status light colour)</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>/terrain/slope</code></td>
+<td><code>std_msgs/Float32</code> (deg)</td>
+<td><code>slope_detector.py</code></td>
+<td>(diagnostics)</td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/terrain/tilt_warning</code></td>
+<td><code>std_msgs/Bool</code></td>
+<td><code>slope_detector.py</code></td>
+<td>(diagnostics)</td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/rover/estop</code></td>
+<td><code>std_msgs/Bool</code></td>
+<td><code>slope_detector.py</code></td>
+<td><code>cmd_vel_relay.py</code></td>
+<td>H</td>
+</tr>
+<tr>
+<td><code>/speed_limit</code></td>
+<td><code>nav2_msgs/SpeedLimit</code></td>
+<td><code>slope_detector.py</code></td>
+<td>Nav2 controller server</td>
+<td>H</td>
+</tr>
+</tbody>
+</table>
+<p><code>&lt;X&gt;</code> is one of <code>LF</code>, <code>RF</code>, <code>LB</code>, <code>RB</code>.</p>
+<h3 id="raw-sensors">Raw sensors<a class="headerlink" href="#raw-sensors" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Type</th>
+<th>Publisher(s)</th>
+<th>Subscriber(s)</th>
+<th>Env</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/imu/data_raw</code></td>
+<td><code>sensor_msgs/Imu</code></td>
+<td>Gazebo IMU via bridge (S), <code>icm20948_driver_node.py</code> (H)</td>
+<td><code>imu_filter_node.py</code> (H), sim EKFs, <code>navsat_transform</code> (S), RTAB-Map, <code>hill_climbing</code>, <code>rock_detection/rotation.py</code></td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/imu/data</code></td>
+<td><code>sensor_msgs/Imu</code></td>
+<td><code>imu_filter_node.py</code></td>
+<td><code>imu_filter_madgwick</code></td>
+<td>H</td>
+</tr>
+<tr>
+<td><code>/imu/mag</code>, <code>/imu/mag_body</code></td>
+<td><code>sensor_msgs/MagneticField</code></td>
+<td><code>ist8310_driver_node.py</code>, <code>icm20948_driver_node.py</code></td>
+<td><code>imu_filter_madgwick</code></td>
+<td>H</td>
+</tr>
+<tr>
+<td><code>/imu/filtered</code></td>
+<td><code>sensor_msgs/Imu</code></td>
+<td><code>imu_filter_madgwick</code></td>
+<td>hardware EKFs, <code>slope_detector.py</code>, <code>zupt_node.py</code>, <code>flow_derotation_node.py</code></td>
+<td>H</td>
+</tr>
+<tr>
+<td><code>/gps/fix</code></td>
+<td><code>sensor_msgs/NavSatFix</code></td>
+<td>Gazebo NavSat via bridge (S), <code>gps_driver_node.py</code> (H)</td>
+<td><code>gps_covariance_node.py</code> (S), <code>navsat_transform</code> (H), <code>elevation_estimator_node.py</code></td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/gps/vel</code></td>
+<td><code>geometry_msgs/TwistStamped</code></td>
+<td><code>gps_driver_node.py</code></td>
+<td>(unused)</td>
+<td>H</td>
+</tr>
+<tr>
+<td><code>/range/height</code></td>
+<td><code>sensor_msgs/LaserScan</code> (S) / <code>sensor_msgs/Range</code> (H)</td>
+<td>Gazebo range lidar (S), <code>mtf01_driver_node.py</code> (H)</td>
+<td><code>flow_derotation_node.py</code> (H)</td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/optical_flow/odom</code></td>
+<td><code>nav_msgs/Odometry</code></td>
+<td><code>mtf01_driver_node.py</code></td>
+<td><code>flow_derotation_node.py</code></td>
+<td>H</td>
+</tr>
+<tr>
+<td><code>/optical_flow/quality</code></td>
+<td><code>std_msgs/Float32</code></td>
+<td><code>mtf01_driver_node.py</code> (H), <code>sim_optical_flow_node.py</code> (S)</td>
+<td><code>flow_tuner.py</code></td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/optical_flow/raw/motion_x</code>, <code>motion_y</code></td>
+<td><code>std_msgs/Int32</code></td>
+<td><code>mtf01_driver_node.py</code></td>
+<td><code>flow_tuner.py</code></td>
+<td>H</td>
+</tr>
+<tr>
+<td><code>/scan</code></td>
+<td><code>sensor_msgs/LaserScan</code></td>
+<td>bridged, but no Gazebo sensor publishes it</td>
+<td>-</td>
+<td>S</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cameras">Cameras<a class="headerlink" href="#cameras" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Type</th>
+<th>Publisher</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/rgbd_camera/image</code></td>
+<td><code>sensor_msgs/Image</code></td>
+<td>Gazebo RGB-D (S), RealSense D415 via <code>camera_hw.launch.py</code> (H)</td>
+<td>Front camera (<code>CAM_FRONT</code>), 15 Hz.</td>
+</tr>
+<tr>
+<td><code>/rgbd_camera/depth_image</code></td>
+<td><code>sensor_msgs/Image</code> (32FC1 m in S, 16UC1 mm in H)</td>
+<td>Gazebo RGB-D (S), RealSense D415 via <code>camera_hw.launch.py</code> (H)</td>
+<td>Also read by <code>elevation_node</code>.</td>
+</tr>
+<tr>
+<td><code>/rgbd_camera/camera_info</code></td>
+<td><code>sensor_msgs/CameraInfo</code></td>
+<td>Gazebo RGB-D (S), RealSense D415 via <code>camera_hw.launch.py</code> (H)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>/rgbd_camera/points</code></td>
+<td><code>sensor_msgs/PointCloud2</code></td>
+<td><code>depth_image_proc/point_cloud_xyz_node</code> (from <code>nav2.launch.py</code>)</td>
+<td>Consumed by STVL layer, <code>world_map_node</code>, OctoMap.</td>
+</tr>
+<tr>
+<td><code>/cam/front_left/image_raw</code>, <code>/cam/front_right/image_raw</code></td>
+<td><code>sensor_msgs/Image</code> + <code>camera_info</code></td>
+<td>Gazebo (S)</td>
+<td>15 Hz. No consumer yet.</td>
+</tr>
+<tr>
+<td><code>/cam/science/image_raw</code></td>
+<td><code>sensor_msgs/Image</code> + <code>camera_info</code></td>
+<td>Gazebo (S)</td>
+<td>Downward science camera, 30 Hz. No consumer yet.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="odometry-and-localization">Odometry and localization<a class="headerlink" href="#odometry-and-localization" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Type</th>
+<th>Publisher(s)</th>
+<th>Subscriber(s)</th>
+<th>Env</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/odom</code></td>
+<td><code>nav_msgs/Odometry</code></td>
+<td><code>swerve_drive_controller.py</code> (S), <code>SwerveDriveController</code> (H)</td>
+<td>local EKF (S), <code>slip_detector_node.py</code>, <code>zupt_node.py</code>, <code>elevation_estimator_node.py</code></td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/odom/adjusted</code></td>
+<td><code>nav_msgs/Odometry</code></td>
+<td><code>slip_detector_node.py</code></td>
+<td>local EKF (H), <code>flow_derotation_node.py</code></td>
+<td>H</td>
+</tr>
+<tr>
+<td><code>/optical_flow/corrected</code></td>
+<td><code>nav_msgs/Odometry</code></td>
+<td><code>sim_optical_flow_node.py</code> (S), <code>flow_derotation_node.py</code> (H)</td>
+<td>local EKF, <code>slip_detector_node.py</code></td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/constraints/zupt</code></td>
+<td><code>nav_msgs/Odometry</code></td>
+<td><code>zupt_node.py</code></td>
+<td>local EKF (H)</td>
+<td>H</td>
+</tr>
+<tr>
+<td><code>/odometry/vio</code></td>
+<td><code>nav_msgs/Odometry</code></td>
+<td><code>rgbd_odometry</code> (<code>slam.launch.py vio:=true</code> or <code>vio_hw.launch.py</code>)</td>
+<td>local EKF in VIO mode</td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/odometry/local</code></td>
+<td><code>nav_msgs/Odometry</code></td>
+<td><code>ekf_local_node</code></td>
+<td>global EKF, <code>navsat_transform</code>, RTAB-Map, <code>rock_detection</code></td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/gps/fix_with_covariance</code></td>
+<td><code>sensor_msgs/NavSatFix</code></td>
+<td><code>gps_covariance_node.py</code></td>
+<td><code>navsat_transform</code></td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>/gps/odom</code></td>
+<td><code>nav_msgs/Odometry</code></td>
+<td><code>navsat_transform_node</code></td>
+<td>global EKF (S), <code>gps_gating_node.py</code> (H)</td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/gps/odom_gated</code></td>
+<td><code>nav_msgs/Odometry</code></td>
+<td><code>gps_gating_node.py</code></td>
+<td>global EKF (H)</td>
+<td>H</td>
+</tr>
+<tr>
+<td><code>/odometry/global</code></td>
+<td><code>nav_msgs/Odometry</code></td>
+<td><code>ekf_global_node</code></td>
+<td><code>hill_climbing</code></td>
+<td>S+H</td>
+</tr>
+<tr>
+<td><code>/rover/elevation</code></td>
+<td><code>geometry_msgs/PointStamped</code></td>
+<td><code>elevation_estimator_node.py</code></td>
+<td>(not launched by default)</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>/rover/attitude</code></td>
+<td><code>geometry_msgs/Vector3Stamped</code></td>
+<td><code>elevation_estimator_node.py</code></td>
+<td>(not launched by default)</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mapping-and-navigation">Mapping and navigation<a class="headerlink" href="#mapping-and-navigation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Type</th>
+<th>Publisher(s)</th>
+<th>Subscriber(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/traversability/cost</code></td>
+<td><code>nav_msgs/OccupancyGrid</code></td>
+<td><code>elevation_node.py</code></td>
+<td><code>TraversabilityLayer</code> in both costmaps</td>
+</tr>
+<tr>
+<td><code>/traversability/ditches</code></td>
+<td><code>nav_msgs/OccupancyGrid</code> (latched)</td>
+<td><code>elevation_node.py</code></td>
+<td><code>ditch_layer</code> of the global costmap</td>
+</tr>
+<tr>
+<td><code>/traversability/debug_cloud</code></td>
+<td><code>sensor_msgs/PointCloud2</code></td>
+<td><code>elevation_node.py</code></td>
+<td>RViz</td>
+</tr>
+<tr>
+<td><code>/map</code></td>
+<td><code>nav_msgs/OccupancyGrid</code></td>
+<td>RTAB-Map (when <code>mapping:=true</code> or <code>slam.launch.py</code>)</td>
+<td>global costmap static layer, <code>mapping_node.py</code></td>
+</tr>
+<tr>
+<td><code>/keepout/grid</code></td>
+<td><code>nav_msgs/OccupancyGrid</code> (latched)</td>
+<td><code>irc_common/no_go_zone_node</code></td>
+<td>keepout layer of both costmaps, <code>irc_rado/recon_logger_node</code></td>
+</tr>
+<tr>
+<td><code>/world/elevation</code>, <code>/world/traversability</code></td>
+<td><code>nav_msgs/OccupancyGrid</code> (latched)</td>
+<td><code>world_map_node.py</code> (run manually)</td>
+<td><code>terrain_planner_node.py</code>, RViz</td>
+</tr>
+<tr>
+<td><code>/terrain_goal</code></td>
+<td><code>geometry_msgs/PoseStamped</code></td>
+<td>user / mission</td>
+<td><code>terrain_planner_node.py</code></td>
+</tr>
+<tr>
+<td><code>/terrain_plan</code></td>
+<td><code>nav_msgs/Path</code> (latched)</td>
+<td><code>terrain_planner_node.py</code></td>
+<td>RViz</td>
+</tr>
+<tr>
+<td><code>/goal_pose</code></td>
+<td><code>geometry_msgs/PoseStamped</code></td>
+<td>RViz "2D Goal Pose", <code>terrain_planner_node.py</code></td>
+<td>Nav2 BT navigator</td>
+</tr>
+</tbody>
+</table>
+<h3 id="perception-and-missions">Perception and missions<a class="headerlink" href="#perception-and-missions" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Type</th>
+<th>Publisher</th>
+<th>Subscriber</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/tool_detector/detections</code></td>
+<td><code>vision_msgs/Detection3DArray</code></td>
+<td><code>tool_detector.py</code></td>
+<td><code>object_mapper.py</code></td>
+</tr>
+<tr>
+<td><code>/tool_detector/debug_image</code> (+ <code>/compressed</code>)</td>
+<td><code>sensor_msgs/Image</code></td>
+<td><code>tool_detector.py</code></td>
+<td>RViz</td>
+</tr>
+<tr>
+<td><code>/tool_map/markers</code>, <code>/tool_map/raw_detections</code></td>
+<td><code>visualization_msgs/MarkerArray</code></td>
+<td><code>object_mapper.py</code></td>
+<td>RViz</td>
+</tr>
+<tr>
+<td><code>/tool_map/objects</code></td>
+<td><code>vision_msgs/Detection3DArray</code></td>
+<td><code>object_mapper.py</code></td>
+<td><code>irc_rado/recon_logger_node</code></td>
+</tr>
+<tr>
+<td><code>/coverage/route</code></td>
+<td><code>visualization_msgs/Marker</code> (latched)</td>
+<td><code>coverage_explorer.py</code></td>
+<td>RViz</td>
+</tr>
+<tr>
+<td><code>/coverage/trail</code></td>
+<td><code>nav_msgs/Path</code> (latched)</td>
+<td><code>coverage_explorer.py</code></td>
+<td>RViz</td>
+</tr>
+<tr>
+<td><code>/coverage/done</code></td>
+<td><code>std_msgs/Bool</code> (latched)</td>
+<td><code>coverage_explorer.py</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>rock_detected</code></td>
+<td><code>std_msgs/Bool</code></td>
+<td><code>rock_detection.py</code></td>
+<td><code>mission_controller.py</code></td>
+</tr>
+<tr>
+<td><code>rotation_complete</code></td>
+<td><code>std_msgs/Bool</code> (latched)</td>
+<td><code>rotation.py</code></td>
+<td><code>mission_controller.py</code></td>
+</tr>
+<tr>
+<td><code>/rock_detection/image_out</code>, <code>/rock_detection/mask_out</code></td>
+<td><code>sensor_msgs/Image</code></td>
+<td><code>rock_detection.py</code></td>
+<td>RViz / rqt_image_view</td>
+</tr>
+<tr>
+<td><code>/irc/mission/elapsed</code>, <code>/irc/mission/remaining</code></td>
+<td><code>std_msgs/Float32</code></td>
+<td><code>irc_common/mission_clock_node</code></td>
+<td>IRC base-station UI, mission nodes</td>
+</tr>
+<tr>
+<td><code>/irc/mission/phase</code></td>
+<td><code>std_msgs/String</code> (latched)</td>
+<td><code>irc_common/mission_clock_node</code></td>
+<td>IRC base-station UI, mission nodes</td>
+</tr>
+<tr>
+<td><code>/irc/no_go/violation</code></td>
+<td><code>std_msgs/Bool</code> (latched)</td>
+<td><code>irc_common/no_go_zone_node</code></td>
+<td>IRC base-station UI</td>
+</tr>
+<tr>
+<td><code>/irc/rado/object_log</code>, <code>/irc/rado/delivery_status</code></td>
+<td><code>std_msgs/String</code> (latched JSON)</td>
+<td><code>irc_rado</code> recon logger, delivery executor</td>
+<td>delivery executor, base-station UI</td>
+</tr>
+<tr>
+<td><code>/irc/rado/markers</code></td>
+<td><code>vision_msgs/Detection3DArray</code> (latched)</td>
+<td><code>irc_rado/marker_detector_node</code></td>
+<td><code>irc_rado/delivery_executor_node</code></td>
+</tr>
+<tr>
+<td><code>/irc/rado/autonomous</code></td>
+<td><code>std_msgs/Bool</code> (latched)</td>
+<td><code>irc_rado/delivery_executor_node</code></td>
+<td><code>teleop.py</code>, <code>joy_teleop.py</code> (silent while true)</td>
+</tr>
+<tr>
+<td><code>/irc/abex/...</code>, <code>/irc/idmo/...</code></td>
+<td>various</td>
+<td>IRC skeleton nodes (planned)</td>
+<td>contracts in <code>src/rover_missions/IRC_MISSIONS/*/README.md</code></td>
+</tr>
+<tr>
+<td><code>/flow_tune/*</code></td>
+<td><code>std_msgs/Float32</code>, <code>Int32</code></td>
+<td><code>flow_tuner.py</code> (tuning tool)</td>
+<td>PlotJuggler</td>
+</tr>
+</tbody>
+</table>
+<h2 id="services">Services<a class="headerlink" href="#services" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Type</th>
+<th>Server</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/mapping/save_now</code></td>
+<td><code>std_srvs/Trigger</code></td>
+<td><code>mapping_node.py</code></td>
+<td>Save the current RTAB-Map grid as a Nav2 PGM/YAML map now.</td>
+</tr>
+<tr>
+<td><code>/object_mapper/save</code></td>
+<td><code>std_srvs/Trigger</code></td>
+<td><code>object_mapper.py</code></td>
+<td>Write the tool map to its <code>output_file</code>.</td>
+</tr>
+<tr>
+<td><code>/object_mapper/clear</code></td>
+<td><code>std_srvs/Trigger</code></td>
+<td><code>object_mapper.py</code></td>
+<td>Forget all mapped objects.</td>
+</tr>
+<tr>
+<td><code>/irc/mission/start</code>, <code>/irc/mission/stop</code></td>
+<td><code>std_srvs/Trigger</code></td>
+<td><code>irc_common/mission_clock_node</code></td>
+<td>Start/restart or stop the IRC 25-minute mission clock.</td>
+</tr>
+<tr>
+<td><code>/coordinator/acquire</code></td>
+<td><code>rover_interfaces/AcquireMotionToken</code></td>
+<td>(no server yet)</td>
+<td>Acquire or release the base/arm motion token. Called by <code>cmd_vel_relay.py</code> when the coordinator is present.</td>
+</tr>
+<tr>
+<td><code>/rover/stop</code></td>
+<td><code>std_srvs/SetBool</code></td>
+<td><code>cmd_vel_relay.py</code></td>
+<td>true stops the rover, false releases it.</td>
+</tr>
+<tr>
+<td><code>/rover/estop_override</code></td>
+<td><code>std_srvs/Trigger</code></td>
+<td><code>cmd_vel_relay.py</code></td>
+<td>Ignore the tilt stop until the rover is level again.</td>
+</tr>
+<tr>
+<td><code>/rover/clear_faults</code></td>
+<td><code>std_srvs/Trigger</code></td>
+<td><code>rover_hardware</code> (H)</td>
+<td>Clear latched motor faults.</td>
+</tr>
+<tr>
+<td><code>/rover/unstick</code>, <code>/rover/unstick_cancel</code></td>
+<td><code>std_srvs/Trigger</code></td>
+<td><code>stuck_recovery_node.py</code></td>
+<td>Start or stop freeing the rover. Cancel also switches automatic recovery off.</td>
+</tr>
+<tr>
+<td><code>/rover/unstick_auto</code></td>
+<td><code>std_srvs/SetBool</code></td>
+<td><code>stuck_recovery_node.py</code></td>
+<td>Free itself while Nav2 has a goal.</td>
+</tr>
+<tr>
+<td><code>/rover/forget_traps</code></td>
+<td><code>std_srvs/Trigger</code></td>
+<td><code>stuck_recovery_node.py</code></td>
+<td>Let Nav2 drive through the marked places again.</td>
+</tr>
+</tbody>
+</table>
+<p>Nav2's own actions (<code>/navigate_to_pose</code>, <code>/follow_waypoints</code>, ...) and
+lifecycle services are standard and not listed here.</p>
+<h2 id="custom-interfaces-rover_interfaces">Custom interfaces (<code>rover_interfaces</code>)<a class="headerlink" href="#custom-interfaces-rover_interfaces" title="Permanent link">&para;</a></h2>
+<p>Messages and services:</p>
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Fields</th>
+<th>Intended use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>msg/MotionToken</code></td>
+<td><code>holder</code> (<code>NONE</code>/<code>BASE</code>/<code>ARM</code>/<code>ESTOP</code>), <code>reason</code></td>
+<td>Latched state of the motion-token arbiter: who may move.</td>
+</tr>
+<tr>
+<td><code>msg/PointValue</code></td>
+<td><code>point</code> (PointStamped), <code>value</code>, <code>final</code></td>
+<td>Output of an "evaluator" node (elevation tracker, target detector) for <code>LocatePoint</code>.</td>
+</tr>
+<tr>
+<td><code>msg/StuckStatus</code></td>
+<td><code>state</code>, <code>reason</code>, <code>detail</code>, <code>attempt</code>, <code>max_attempts</code>, <code>automatic</code>, <code>times_stuck</code></td>
+<td>Is the rover stuck, and what is it doing about it.</td>
+</tr>
+<tr>
+<td><code>msg/SearchArea</code></td>
+<td><code>center</code> (NavSatFix), <code>radius</code></td>
+<td>ARC RSCP search-area request relayed onto ROS.</td>
+</tr>
+<tr>
+<td><code>srv/PanelOperation</code></td>
+<td><code>operation</code>, <code>target</code>, <code>target_pose</code>, <code>approach_offset</code> -&gt; <code>success</code>, <code>message</code></td>
+<td>One IDMO operation for the arm. Server: <code>manipulator_node.py</code>.</td>
+</tr>
+<tr>
+<td><code>srv/ObjectCommand</code></td>
+<td><code>object</code> -&gt; <code>success</code>, <code>message</code></td>
+<td>Commands about one named object: RADO object log, arm pick and place.</td>
+</tr>
+<tr>
+<td><code>srv/AcquireMotionToken</code></td>
+<td><code>subsystem</code>, <code>acquire</code> -&gt; <code>granted</code>, <code>holder</code></td>
+<td>Base/arm mutual exclusion.</td>
+</tr>
+</tbody>
+</table>
+<p>Actions (reserved for mission behaviour servers; <strong>no server implements them yet</strong>):</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Goal</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GoToGps</code></td>
+<td><code>target</code> NavSatFix, <code>yaw</code>, <code>speed_limit</code></td>
+<td>Drive to a GPS point via <code>navsat_transform /fromLL</code> + NavigateToPose.</td>
+</tr>
+<tr>
+<td><code>FollowWaypoints</code></td>
+<td><code>poses[]</code></td>
+<td>Drive an ordered list of map-frame poses.</td>
+</tr>
+<tr>
+<td><code>ReturnHome</code></td>
+<td><code>home</code>, <code>use_origin</code></td>
+<td>Drive back to the mission origin.</td>
+</tr>
+<tr>
+<td><code>SpiralSearch</code></td>
+<td><code>radius</code>, spacings, <code>center</code>, <code>stop_topic</code></td>
+<td>Archimedean spiral coverage, stopping early on a detection.</td>
+</tr>
+<tr>
+<td><code>LocatePoint</code></td>
+<td>GPS centre, <code>radius</code>, <code>pattern</code>, <code>evaluator_topic</code>, ...</td>
+<td>Generic search: cover an area while an evaluator scores points.</td>
+</tr>
+<tr>
+<td><code>Dock</code></td>
+<td><code>marker_id</code>, <code>standoff</code></td>
+<td>Approach an ArUco marker to a standoff distance.</td>
+</tr>
+<tr>
+<td><code>TraverseTunnel</code></td>
+<td>entry/exit marker ids</td>
+<td>Lava-tube traversal and covered-length measurement.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tf-tree">TF tree<a class="headerlink" href="#tf-tree" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart TD
+    map -- "ekf_global_node&lt;br/&gt;OR RTAB-Map (mapping)" --&gt; odom
+    odom -- "ekf_local_node" --&gt; base_link
+    base_link -- fixed --&gt; chassis_link
+    chassis_link -- revolute --&gt; LF_steer &amp; RF_steer &amp; LB_steer &amp; RB_steer
+    LF_steer -- continuous --&gt; LF
+    RF_steer -- continuous --&gt; RF
+    LB_steer -- continuous --&gt; LB
+    RB_steer -- continuous --&gt; RB
+    chassis_link -- fixed --&gt; IMU &amp; GPS &amp; OPTICAL &amp; FLOW_CAM &amp; CAM_FRONT &amp; CAM_FL &amp; CAM_FR &amp; CAM_SCIENCE</code></pre>
+<p>Rules:</p>
+<ul>
+<li><strong>Exactly one node publishes each transform.</strong> <code>map -&gt; odom</code> comes from the
+  global EKF in GPS mode, or from RTAB-Map in mapping mode. Running both makes
+  the map frame jump. <code>full_autonomy.launch.py mapping:=true</code> disables the
+  global EKF for this reason; if you run <code>slam.launch.py</code> by hand, start
+  state estimation with <code>global_ekf:=false</code>.</li>
+<li><code>odom -&gt; base_link</code> comes only from the local EKF. The swerve controller and
+  <code>SwerveDriveController</code> publish <code>/odom</code> messages but <strong>not</strong> the TF.</li>
+<li><code>sim.launch.py</code> publishes a static identity <code>odom -&gt; base_link</code> so the frame
+  exists before the EKF starts; the EKF's dynamic transform takes over.</li>
+<li>Robot links come from <code>robot_state_publisher</code> using the URDF
+  (<code>urdf/Assem10.urdf</code> in sim, <code>urdf/Assem10_real.urdf.xacro</code> on hardware).</li>
+</ul>
+<p>Gazebo-only sensor frames: Gazebo stamps sensor data with frames like
+<code>Rover/base_link/imu_sensor</code>. <code>sim.launch.py</code> publishes static identity
+transforms from each URDF link to its Gazebo frame:</p>
+<table>
+<thead>
+<tr>
+<th>URDF link</th>
+<th>Gazebo frame</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IMU</code></td>
+<td><code>Rover/base_link/imu_sensor</code></td>
+</tr>
+<tr>
+<td><code>GPS</code></td>
+<td><code>Rover/base_link/navsat_sensor</code></td>
+</tr>
+<tr>
+<td><code>FLOW_CAM</code></td>
+<td><code>Rover/base_link/range_sensor</code>, <code>Rover/base_link/flow_camera</code></td>
+</tr>
+<tr>
+<td><code>CAM_FRONT</code></td>
+<td><code>Rover/base_link/rgbd_camera</code> (with the optical-frame rotation)</td>
+</tr>
+<tr>
+<td><code>CAM_FL</code>, <code>CAM_FR</code>, <code>CAM_SCIENCE</code></td>
+<td><code>Rover/base_link/cam_fl</code>, <code>cam_fr</code>, <code>cam_science</code></td>
+</tr>
+</tbody>
+</table>
+<p>Without the IMU alias, <code>robot_localization</code> drops every IMU message and yaw
+stays at zero.</p>
+<h2 id="naming-conventions-for-new-interfaces">Naming conventions for new interfaces<a class="headerlink" href="#naming-conventions-for-new-interfaces" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Topics: lowercase, <code>/</code> separated, grouped by subsystem (<code>/traversability/cost</code>,
+  <code>/tool_map/objects</code>). Use the absolute form (leading <code>/</code>) unless the node is
+  meant to be namespaced.</li>
+<li>Make topic and frame names ROS parameters with the current name as default,
+  so they can be remapped from YAML without code changes.</li>
+<li>Latch (transient-local QoS) topics that carry state rather than a stream
+  (maps, "done" flags, the robot description), and use the same QoS on both ends.</li>
+<li>Put new message definitions in <code>rover_interfaces</code>, never in a node package.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../launch-and-bringup/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Launch and bring-up">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Launch and bring-up
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../simulation/" class="md-footer__link md-footer__link--next" aria-label="Next: Simulation">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Simulation
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Team Deimos, IIT Mandi
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/niweshsah/Complete-Mars-Rover-Repo" target="_blank" rel="noopener" title="Source on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.sections","navigation.indexes","navigation.path","navigation.top","navigation.footer","navigation.instant","navigation.tracking","toc.follow","search.suggest","search.highlight","search.share","content.code.copy","content.code.annotate","content.tabs.link","content.action.edit"],"redirect":null,"search":"../../assets/javascripts/workers/search.7d14d953.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.67a597eb.min.js"></script>
+      
+        <script src="../../assets/javascripts/tutorial.js"></script>
+      
+        <script src="../../assets/javascripts/tutorial-labs.js"></script>
+      
+    
+  </body>
+</html>

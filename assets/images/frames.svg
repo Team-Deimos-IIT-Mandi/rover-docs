@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 355" role="img" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>The frames map, odom and base_link</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker><marker id="b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#257de0"/></marker><marker id="k" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#191919"/></marker></defs>
+<rect width="840" height="355" rx="10" fill="#ffffff"/>
+<g transform="translate(700 130) rotate(60)"><rect x="-24.0" y="-28.8" width="46.8" height="69.6" rx="8" fill="#e6e4e0" stroke="#666666"/>
+<g transform="translate(-29.8 -30.1) rotate(-0.0)"><rect x="-14.2" y="-15.6" width="12.0" height="31.2" rx="4" fill="#b4432e"/><circle r="3" fill="#191919"/></g>
+<g transform="translate(28.3 -30.1) rotate(-0.0)"><rect x="2.2" y="-15.6" width="12.0" height="31.2" rx="4" fill="#b4432e"/><circle r="3" fill="#191919"/></g>
+<g transform="translate(-29.8 41.9) rotate(-0.0)"><rect x="-14.2" y="-15.6" width="12.0" height="31.2" rx="4" fill="#b4432e"/><circle r="3" fill="#191919"/></g>
+<g transform="translate(28.3 41.9) rotate(-0.0)"><rect x="2.2" y="-15.6" width="12.0" height="31.2" rx="4" fill="#b4432e"/><circle r="3" fill="#191919"/></g>
+</g>
+<path d="M140 255 Q225 300 316 260" fill="none" stroke="#191919" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#k)"/><path d="M345 235 Q500 215 640 150" fill="none" stroke="#191919" stroke-width="2" marker-end="url(#k)"/>
+<line x1="120" y1="245" x2="200.0" y2="245.0" stroke="#d63a3a" stroke-width="4"/><line x1="120" y1="245" x2="120.0" y2="165.0" stroke="#008a17" stroke-width="4"/><circle cx="120" cy="245" r="6" fill="#191919"/><text x="120" y="271" text-anchor="middle" font-size="18" font-weight="700" fill="#191919">map</text>
+<line x1="330" y1="250" x2="409.2" y2="238.9" stroke="#d63a3a" stroke-width="4"/><line x1="330" y1="250" x2="318.9" y2="170.8" stroke="#008a17" stroke-width="4"/><circle cx="330" cy="250" r="6" fill="#191919"/><text x="360" y="278" text-anchor="middle" font-size="18" font-weight="700" fill="#191919">odom</text>
+<line x1="700" y1="130" x2="760.6" y2="95.0" stroke="#d63a3a" stroke-width="4"/><line x1="700" y1="130" x2="665.0" y2="69.4" stroke="#008a17" stroke-width="4"/><circle cx="700" cy="130" r="6" fill="#191919"/><text x="700" y="228" text-anchor="middle" font-size="18" font-weight="700" fill="#191919">base_link</text>
+<text x="225" y="312" text-anchor="middle" font-size="15" fill="#666666">global EKF (GPS) or SLAM:</text>
+<text x="225" y="332" text-anchor="middle" font-size="15" fill="#666666">moves when the drift is corrected</text>
+<text x="545" y="238" text-anchor="middle" font-size="15" fill="#666666">local EKF:</text>
+<text x="545" y="258" text-anchor="middle" font-size="15" fill="#666666">smooth, but drifts</text>
+<g font-size="14" fill="#666666"><line x1="690" y1="312" x2="720" y2="312" stroke="#d63a3a" stroke-width="4"/><text x="728" y="317">x, forward</text><line x1="690" y1="334" x2="720" y2="334" stroke="#008a17" stroke-width="4"/><text x="728" y="339">y, left</text></g>
+</svg>

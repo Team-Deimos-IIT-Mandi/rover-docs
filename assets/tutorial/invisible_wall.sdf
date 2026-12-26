@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- Tutorial, lesson 6: a wall the rover bumps into but cannot see (no <visual>). -->
+<sdf version="1.8">
+  <model name="invisible_wall">
+    <static>true</static>
+    <link name="link">
+      <collision name="collision">
+        <geometry><box><size>0.2 1.2 0.6</size></box></geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

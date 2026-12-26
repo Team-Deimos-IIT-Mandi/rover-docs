@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" font-family="Roboto, Arial, sans-serif" font-size="14" role="img" aria-label="Map of the tour: home at 0, 0, north_east at 5, 2 and corner at 5, 5">
+  <rect width="420" height="300" rx="6" fill="#f6f1ec"/>
+  <g stroke="#ddd0c5" stroke-width="1"><path d="M60 20V260M104 20V260M148 20V260M192 20V260M236 20V260M280 20V260M324 20V260"/><path d="M40 260H380M40 216H380M40 172H380M40 128H380M40 84H380M40 40H380"/></g>
+  <g fill="none" stroke="#00805c" stroke-width="3" stroke-dasharray="8 6"><path d="M60 260L280 172"/><path d="M280 172L280 40"/><path d="M280 40L60 260"/></g>
+  <g fill="#b5532f"><circle cx="60" cy="260" r="8"/><circle cx="280" cy="172" r="8"/><circle cx="280" cy="40" r="8"/></g>
+  <g stroke="#b5532f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M288 172H312M305 166L312 172L305 178"/><path d="M280 32V14M274 21L280 14L286 21"/><path d="M68 260H92M85 254L92 260L85 266"/></g>
+  <g fill="#3a2f28"><text x="60" y="288" text-anchor="middle">home 0, 0</text><text x="318" y="190">north_east</text><text x="318" y="207">5, 2</text><text x="296" y="46">corner 5, 5</text></g>
+</svg>

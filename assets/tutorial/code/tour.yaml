@@ -1,0 +1,4 @@
+# Places to visit: x, y on the map in metres, and the direction to look in (degrees, left is +)
+- {name: north_east, x: 5.0, y: 2.0, look: 0}
+- {name: corner, x: 5.0, y: 5.0, look: 90}
+- {name: home, x: 0.0, y: 0.0, look: 0}
